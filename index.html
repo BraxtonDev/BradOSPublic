@@ -70,6 +70,7 @@ body.wall-light .auth-foot{color:var(--muted)}
     OS_FILE: 'brados.html',                  // <-- change me! where the BradOS file sits inside the private repo
     VAULT_DIR: 'brados',                     // folder in this repo for the vault + sign-in files
     KDF_ITER: 250000,                        // password hashing rounds (higher = harder to crack, slower to sign in)
+    SITE_URL: 'https://braxtondev.github.io/BradOSPublic/', // <-- change me! this page's web address (plays YouTube for copies opened as a file)
   };
   // ------
 
@@ -358,8 +359,15 @@ body.wall-light .auth-foot{color:var(--muted)}
     scripts.forEach(n => { const el = document.createElement('script'); el.textContent = n.textContent; document.body.append(el); });
   }
 
+  function playerOnly(id) {
+    document.body.style.background = '#000';
+    document.body.replaceChildren(h('iframe', { src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`, allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen', allowfullscreen: true, referrerpolicy: 'strict-origin-when-cross-origin', title: 'YouTube video player', style: 'position:fixed;inset:0;width:100%;height:100%;border:0;background:#000' }));
+  }
+
   let clockTimer = 0;
   async function start() {
+    const yt = new URLSearchParams(location.search).get('yt');
+    if (yt && /^[\w-]{6,20}$/.test(yt)) { playerOnly(yt); return; }
     applyLook(); tick();
     clearInterval(clockTimer); clockTimer = setInterval(tick, 10000);
     if (!window.crypto || !crypto.subtle) { card(h('h2', 'Open BradOS from its web address'), h('p', 'Encryption needs a secure page. Use the https:// GitHub Pages address.')); return; }
