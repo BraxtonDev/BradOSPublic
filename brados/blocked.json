@@ -52,5 +52,15 @@
     "casino",
     "sportsbook"
   ],
-  "updated": "2026-12-06T14:20:41.654Z"
+  "updated": "2026-12-07T02:06:56.003Z",
+  "nostr": {
+    "share": true,
+    "follows": [],
+    "relays": [
+      "wss://relay.damus.io",
+      "wss://nos.lol",
+      "wss://relay.primal.net"
+    ],
+    "pubkey": "705495e45c1d2a7abcd9ef81999c33c01e2989f6e729444cd00ced8f20aefc0e"
+  }
 }
